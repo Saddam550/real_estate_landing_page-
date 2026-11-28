@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amina Real Estate | Luxury Properties & Investment Advisory</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Lenis Smooth Scrolling via CDN -->
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#090304',
+            ember: {
+              DEFAULT: '#dc2626',
+              light: '#ef4444',
+              dark: '#991b1b',
+              deep: '#450a0a',
+            },
+            warmgray: '#b0a2a4',
+          },
+          boxShadow: {
+            'ember-glow': '0 0 38px -4px rgba(220, 38, 38, 0.55)',
+            'ember-soft': '0 10px 40px -10px rgba(220, 38, 38, 0.35)',
+            'glass-card': '0 24px 48px -12px rgba(0, 0, 0, 0.85)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Obsidian-Crimson Canvas & Custom Scrollbar */
+    :root {
+      --bg-obsidian: #090304;
+      --accent-red: #dc2626;
+      --accent-deep: #991b1b;
+    }
+
+    html.lenis, html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-smooth [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+
+    body {
+      background-color: #090304;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090304;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2f090c;
+      border-radius: 999px;
+      border: 1px solid rgba(220, 38, 38, 0.3);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #dc2626;
+    }
+
+    /* Dramatic Radial Night-Red Glows matching Screenshot Lighting */
+    .ember-radial-right {
+      background: radial-gradient(circle at 82% 48%, rgba(220, 38, 38, 0.36) 0%, rgba(153, 27, 27, 0.24) 34%, rgba(9, 3, 4, 0) 68%);
+    }
+
+    .ember-radial-bottom-right {
+      background: radial-gradient(circle at 88% 82%, rgba(220, 38, 38, 0.42) 0%, rgba(127, 29, 29, 0.25) 36%, rgba(9, 3, 4, 0) 70%);
+    }
+
+    .ember-radial-center-right {
+      background: radial-gradient(circle at 75% 55%, rgba(220, 38, 38, 0.34) 0%, rgba(127, 29, 29, 0.2) 38%, rgba(9, 3, 4, 0) 72%);
+    }
+
+    /* Night-Red Architectural Building Color Grading & Interior Ruby Illumination */
+    .night-red-building {
+      filter: contrast(1.12) saturate(1.18) brightness(0.92);
+    }
+
+    .night-red-tint {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.48) 0%, rgba(153, 27, 27, 0.38) 50%, rgba(69, 10, 10, 0.65) 100%);
+      mix-blend-mode: color;
+    }
+
+    .night-red-glow-overlay {
+      background: radial-gradient(circle at 62% 45%, rgba(239, 68, 68, 0.42) 0%, rgba(153, 27, 27, 0.28) 45%, rgba(9, 3, 4, 0.78) 100%);
+      mix-blend-mode: hard-light;
+    }
+
+    /* Dark Translucent Crimson Glassmorphism */
+    .glass-panel {
+      background: rgba(24, 9, 12, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+    }
+
+    .glass-panel-hover {
+      transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-panel-hover:hover {
+      background: rgba(36, 11, 15, 0.85);
+      border-color: rgba(239, 68, 68, 0.58);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -15px rgba(220, 38, 38, 0.28);
+    }
+
+    /* Floating Stat Pills on Hero Villa */
+    .floating-stat-pill {
+      background: rgba(22, 8, 11, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(239, 68, 68, 0.36);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Feature Icon Square Box */
+    .feature-icon-box {
+      background: linear-gradient(145deg, rgba(220, 38, 38, 0.18), rgba(24, 8, 11, 0.88));
+      border: 1px solid rgba(220, 38, 38, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .feature-row:hover .feature-icon-box {
+      background: linear-gradient(145deg, #ef4444, #991b1b);
+      border-color: #ef4444;
+      box-shadow: 0 0 24px rgba(220, 38, 38, 0.6);
+      color: #ffffff;
+    }
+
+    .feature-row:hover .feature-icon-box svg {
+      color: #ffffff;
+    }
+
+    /* Smart Reveal Animations */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-scale.is-visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Subtle Pulse for Circular Badge */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Custom Form Inputs */
+    .luxury-input {
+      background: rgba(14, 5, 7, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+
+    .luxury-input::placeholder {
+      color: #877578;
+    }
+
+    .luxury-input:focus {
+      outline: none;
+      border-color: #ef4444;
+      background: rgba(24, 9, 12, 0.92);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    /* Navbar Smart Transition */
+    #navbar {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease;
+    }
+    #navbar.nav-hidden {
+      transform: translateY(-100%);
+    }
+    #navbar.nav-scrolled {
+      background: rgba(9, 3, 4, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(220, 38, 38, 0.22);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white antialiased selection:bg-ember selection:text-white">
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-[60] bg-transparent pointer-events-none">
+    <div id="scroll-progress" class="h-full bg-gradient-to-r from-ember-dark via-ember to-ember-light w-0 transition-all duration-75 shadow-[0_0_12px_#ef4444]"></div>
+  </div>
+
+  <!-- Sticky Minimalist Glass Navbar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ember to-ember-dark flex items-center justify-center shadow-ember-glow group-hover:scale-105 transition-transform">
+            <!-- Custom Architectural House Icon -->
+            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5" />
+              <path d="M5 9.5V20h14V9.5" />
+              <path d="M9.5 20v-6h5v6" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-lg font-bold tracking-tight text-white">Amina</span>
+            <span class="block text-xs font-semibold tracking-wider uppercase text-ember">Real Estate</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-warmgray">
+          <a href="#home" data-nav="home" class="nav-link text-white hover:text-ember transition-colors relative py-1">
+            Home
+            <span class="nav-indicator absolute bottom-0 left-0 w-full h-[2px] bg-ember rounded-full transition-opacity"></span>
+          </a>
+          <a href="#about" data-nav="about" class="nav-link hover:text-ember transition-colors relative py-1">
+            About Us
+            <span class="nav-indicator absolute bottom-0 left-0 w-full h-[2px] bg-ember rounded-full opacity-0 transition-opacity"></span>
+          </a>
+          <a href="#properties" data-nav="properties" class="nav-link hover:text-ember transition-colors relative py-1">
+            Properties
+            <span class="nav-indicator absolute bottom-0 left-0 w-full h-[2px] bg-ember rounded-full opacity-0 transition-opacity"></span>
+          </a>
+          <a href="#services" data-nav="services" class="nav-link hover:text-ember transition-colors relative py-1">
+            Services
+            <span class="nav-indicator absolute bottom-0 left-0 w-full h-[2px] bg-ember rounded-full opacity-0 transition-opacity"></span>
+          </a>
+          <a href="#testimonials" data-nav="testimonials" class="nav-link hover:text-ember transition-colors relative py-1">
+            Testimonials
+            <span class="nav-indicator absolute bottom-0 left-0 w-full h-[2px] bg-ember rounded-full opacity-0 transition-opacity"></span>
+          </a>
+          <a href="#contact" data-nav="contact" class="nav-link hover:text-ember transition-colors relative py-1">
+            Contact
+            <span class="nav-indicator absolute bottom-0 left-0 w-full h-[2px] bg-ember rounded-full opacity-0 transition-opacity"></span>
+          </a>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-ember to-ember-dark hover:from-ember-light hover:to-ember shadow-ember-glow transition-all duration-300 hover:scale-[1.03]">
+            <span>Book Consultation</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl glass-panel text-white hover:text-ember transition-colors">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0e0806]/95 backdrop-blur-xl border-b border-ember/20 px-6 pt-4 pb-6 space-y-3">
+      <a href="#home" class="mobile-nav-link block py-2 text-base font-medium text-white hover:text-ember">Home</a>
+      <a href="#about" class="mobile-nav-link block py-2 text-base font-medium text-warmgray hover:text-ember">About Us</a>
+      <a href="#properties" class="mobile-nav-link block py-2 text-base font-medium text-warmgray hover:text-ember">Properties</a>
+      <a href="#services" class="mobile-nav-link block py-2 text-base font-medium text-warmgray hover:text-ember">Services</a>
+      <a href="#testimonials" class="mobile-nav-link block py-2 text-base font-medium text-warmgray hover:text-ember">Testimonials</a>
+      <a href="#contact" class="mobile-nav-link block py-2 text-base font-medium text-warmgray hover:text-ember">Contact</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-ember to-ember-dark shadow-ember-glow">
+          <span>Book Consultation</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: HERO / WHY CHOOSE US                                       -->
+  <!-- ===================================================================== -->
+  <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden ember-radial-right">
+    <!-- Ambient Top-Right Night-Red Glow Orb -->
+    <div class="pointer-events-none absolute -top-24 right-[-10%] w-[560px] h-[560px] rounded-full bg-ember/25 blur-[135px]"></div>
+    <div class="pointer-events-none absolute bottom-0 right-[5%] w-[480px] h-[340px] rounded-full bg-ember-dark/35 blur-[120px]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Column: Copy + 4 Vertical Feature Items + Pill CTA -->
+        <div class="lg:col-span-5 space-y-7 reveal-up">
+          <!-- Eyebrow -->
+          <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase text-ember">
+            <span>WHY CHOOSE US</span>
+            <span class="inline-block w-6 h-[1.5px] bg-ember"></span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </div>
+
+          <!-- Primary Headline -->
+          <h1 class="text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12] text-white">
+            A Trusted Partner in <span class="text-ember-light">Real Estate</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-warmgray text-base sm:text-[17px] leading-relaxed font-normal">
+            With market expertise, personalized service, and a results-driven approach, we make your property journey simple, secure, and successful.
+          </p>
+
+          <!-- 4 Vertical Feature Items -->
+          <div id="services" class="space-y-4 pt-1">
+            <!-- Item 1 -->
+            <div class="feature-row flex items-start gap-4 p-2.5 -ml-2.5 rounded-2xl transition-colors hover:bg-white/[0.02]">
+              <div class="feature-icon-box w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-ember">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold text-base leading-snug">Market Expertise</h3>
+                <p class="text-warmgray text-sm mt-0.5">In-depth local insights and smart pricing.</p>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="feature-row flex items-start gap-4 p-2.5 -ml-2.5 rounded-2xl transition-colors hover:bg-white/[0.02]">
+              <div class="feature-icon-box w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-ember">
+                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold text-base leading-snug">Personalized Service</h3>
+                <p class="text-warmgray text-sm mt-0.5">Tailored solutions for your goals.</p>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="feature-row flex items-start gap-4 p-2.5 -ml-2.5 rounded-2xl transition-colors hover:bg-white/[0.02]">
+              <div class="feature-icon-box w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-ember">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold text-base leading-snug">Secure &amp; Transparent</h3>
+                <p class="text-warmgray text-sm mt-0.5">Clear and hassle-free transactions.</p>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="feature-row flex items-start gap-4 p-2.5 -ml-2.5 rounded-2xl transition-colors hover:bg-white/[0.02]">
+              <div class="feature-icon-box w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-ember">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="text-white font-semibold text-base leading-snug">Results-Driven</h3>
+                <p class="text-warmgray text-sm mt-0.5">Focused on delivering the best value.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pill CTA Button -->
+          <div class="pt-2">
+            <a href="#about" class="inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-sm font-semibold text-white bg-ember/20 border border-ember/55 hover:bg-ember hover:border-ember shadow-[0_0_28px_rgba(220,38,38,0.3)] hover:shadow-ember-glow transition-all duration-300 group">
+              <span>Learn More</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-ember-light group-hover:text-white group-hover:translate-x-1 transition-all"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Large Rounded Night-Red Architectural Showcase Card with Floating Badges -->
+        <div id="properties" class="lg:col-span-7 relative reveal-scale">
+          <!-- Night-Red Backlight Behind Villa Card -->
+          <div class="absolute -inset-3 rounded-[32px] bg-gradient-to-tr from-ember-dark/55 via-ember/30 to-transparent blur-2xl opacity-90 pointer-events-none"></div>
+
+          <!-- Main Villa Image Container with Asymmetrical Architectural Curves -->
+          <div class="relative rounded-[28px] rounded-tr-[56px] rounded-bl-[56px] overflow-hidden border border-ember/40 shadow-glass-card bg-[#140507] aspect-[4/3] sm:aspect-[16/12]">
+            <img
+              id="hero-villa-img"
+              src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=90"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85';"
+              alt="Modern Two-Story Luxury Glass Villa with Night-Red Architectural Illumination"
+              class="night-red-building w-full h-full object-cover object-center scale-105 transition-transform duration-700 ease-out will-change-transform"
+            />
+            <!-- Night-Red Architectural Color Grade & Interior Ruby Glow Overlays -->
+            <div class="night-red-tint absolute inset-0 pointer-events-none"></div>
+            <div class="night-red-glow-overlay absolute inset-0 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#090304]/80 via-transparent to-[#090304]/25 pointer-events-none"></div>
+          </div>
+
+          <!-- Floating Glassmorphism Stat Badge: Top-Left ("500+ Happy Clients") -->
+          <div class="floating-stat-pill animate-float-slow absolute -top-5 left-4 sm:left-6 z-20 flex items-center gap-3.5 px-5 py-3.5 rounded-2xl">
+            <div class="w-11 h-11 rounded-xl bg-ember/25 border border-ember/45 flex items-center justify-center text-ember-light shrink-0">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white leading-none">500+</div>
+              <div class="text-xs font-medium text-warmgray mt-1">Happy Clients</div>
+            </div>
+          </div>
+
+          <!-- Floating Glassmorphism Stat Badge: Bottom-Right ("350+ Properties Sold") -->
+          <div class="floating-stat-pill animate-float-slow [animation-delay:1.8s] absolute -bottom-5 right-4 sm:right-6 z-20 flex items-center gap-3.5 px-5 py-3.5 rounded-2xl">
+            <div class="w-11 h-11 rounded-xl bg-ember/25 border border-ember/45 flex items-center justify-center text-ember-light shrink-0">
+              <i data-lucide="home" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xl sm:text-2xl font-extrabold text-white leading-none">350+</div>
+              <div class="text-xs font-medium text-warmgray mt-1">Properties Sold</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: ABOUT US / MEET OUR REAL ESTATE EXPERTS                    -->
+  <!-- ===================================================================== -->
+  <section id="about" class="relative py-20 lg:py-28 overflow-hidden ember-radial-center-right">
+    <!-- Subtle Top Section Divider -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Section Header -->
+      <div class="max-w-2xl reveal-up">
+        <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase text-ember mb-3">
+          <span>ABOUT US</span>
+          <span class="inline-block w-6 h-[1.5px] bg-ember"></span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </div>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] text-white">
+          Meet Our<br />
+          Real Estate <span class="text-ember-light">Experts</span>
+        </h2>
+      </div>
+
+      <!-- 3-Column Metrics Bar with Animated Counters -->
+      <div id="metrics-bar" class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-0 mt-12 mb-16 py-7 px-6 sm:px-8 rounded-2xl glass-panel reveal-up">
+        <!-- Metric 1 -->
+        <div class="flex items-center justify-start sm:justify-center gap-4 sm:border-r border-white/10 sm:pr-6">
+          <div class="w-12 h-12 rounded-xl bg-ember/15 border border-ember/30 flex items-center justify-center text-ember shrink-0">
+            <i data-lucide="badge-check" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <span class="counter" data-target="10">0</span>+
+            </div>
+            <div class="text-xs sm:text-sm text-warmgray font-medium mt-0.5">Years of Experience</div>
+          </div>
+        </div>
+
+        <!-- Metric 2 -->
+        <div class="flex items-center justify-start sm:justify-center gap-4 sm:border-r border-white/10 sm:px-6">
+          <div class="w-12 h-12 rounded-xl bg-ember/15 border border-ember/30 flex items-center justify-center text-ember shrink-0">
+            <i data-lucide="home" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <span class="counter" data-target="350">0</span>+
+            </div>
+            <div class="text-xs sm:text-sm text-warmgray font-medium mt-0.5">Properties Sold</div>
+          </div>
+        </div>
+
+        <!-- Metric 3 -->
+        <div class="flex items-center justify-start sm:justify-center gap-4 sm:pl-6">
+          <div class="w-12 h-12 rounded-xl bg-ember/15 border border-ember/30 flex items-center justify-center text-ember shrink-0">
+            <i data-lucide="users" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+              <span class="counter" data-target="178">0</span>+
+            </div>
+            <div class="text-xs sm:text-sm text-warmgray font-medium mt-0.5">Happy Clients</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Feature Card: Executive Portrait + Story -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+        <!-- Left Column: Executive Portrait of Amina with Floating Crimson Circle Badge -->
+        <div class="lg:col-span-5 relative reveal-scale">
+          <!-- Night-Red Ambient Halo behind Portrait -->
+          <div class="absolute -inset-2 rounded-3xl bg-gradient-to-br from-ember/40 via-ember-dark/25 to-transparent blur-xl pointer-events-none"></div>
+
+          <div class="relative rounded-3xl overflow-hidden border border-ember/30 bg-[#160709] shadow-glass-card aspect-[4/4.6]">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1000&q=90"
+              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=1000&q=85';"
+              alt="Amina - Principal Real Estate Advisor"
+              class="w-full h-full object-cover object-top"
+            />
+            <!-- Deep Night-Red Studio Lighting Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-[#090304]/85 via-ember-dark/20 to-ember/35 mix-blend-multiply pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#090304]/80 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+
+          <!-- Floating Circular Vibrant Night-Red Badge overlapping Top-Right Corner -->
+          <a href="#contact" class="animate-float-slow absolute -top-5 -right-3 sm:-right-6 z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-ember-light to-ember-dark border-4 border-[#090304] shadow-ember-glow flex flex-col items-center justify-center text-center p-2 hover:scale-105 transition-transform">
+            <span class="text-xs sm:text-sm font-bold text-white leading-tight">Get to<br />Know Us</span>
+          </a>
+        </div>
+
+        <!-- Right Column: Meet Amina Bio -->
+        <div class="lg:col-span-7 space-y-6 reveal-up">
+          <h3 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-snug text-white">
+            Meet Amina, With <span class="text-ember-light">10+ Years</span><br class="hidden sm:inline" /> in Real Estate
+          </h3>
+
+          <div class="space-y-4 text-warmgray text-base leading-relaxed">
+            <p>
+              With over a decade of experience in the real estate industry, Amina has helped individuals, families, and investors find the right properties, make informed decisions, and achieve their goals with confidence.
+            </p>
+            <p>
+              Her approach is simple — personalized guidance, market expertise, and a commitment to delivering real results. From residential homes to investment opportunities, she ensures a seamless and transparent experience at every step.
+            </p>
+            <p>
+              Whether you're buying, selling, or investing, Amina and her team are here to make your real estate journey secure, smooth, and successful.
+            </p>
+          </div>
+
+          <!-- Signature & Quick Action -->
+          <div class="pt-3 flex flex-wrap items-center gap-6">
+            <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-ember to-ember-dark hover:from-ember-light hover:to-ember shadow-ember-glow transition-all">
+              <span>Schedule a Private Call</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <div class="flex items-center gap-3 text-sm text-warmgray">
+              <span class="w-2 h-2 rounded-full bg-ember animate-ping"></span>
+              <span>Available for 1-on-1 Advisory</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: TESTIMONIALS & PARTNER TRUST STRIP                         -->
+  <!-- ===================================================================== -->
+  <section id="testimonials" class="relative py-20 lg:py-28 overflow-hidden ember-radial-bottom-right">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Header Row: Title + Subtitle + Interactive Circular Carousel Arrows -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal-up">
+        <div>
+          <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase text-ember mb-3">
+            <span>TESTIMONIALS</span>
+            <span class="inline-block w-6 h-[1.5px] bg-ember"></span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] text-white">
+            What Our<br />
+            Clients <span class="text-ember-light">Say</span>
+          </h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-6 lg:max-w-xl">
+          <p class="text-warmgray text-sm sm:text-base leading-relaxed">
+            Real stories from homeowners, investors, and families who trusted us with their real estate journey.
+          </p>
+
+          <!-- Circular Carousel Controls -->
+          <div class="flex items-center gap-3 shrink-0">
+            <button id="prev-testimonial" aria-label="Previous Testimonials" class="w-11 h-11 rounded-full glass-panel border border-white/15 flex items-center justify-center text-white hover:border-ember hover:text-ember transition-all active:scale-95">
+              <i data-lucide="arrow-left" class="w-5 h-5"></i>
+            </button>
+            <button id="next-testimonial" aria-label="Next Testimonials" class="w-11 h-11 rounded-full bg-gradient-to-br from-ember to-ember-dark text-white shadow-ember-glow flex items-center justify-center hover:scale-105 transition-all active:scale-95">
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Interactive Testimonial Grid -->
+      <div id="testimonial-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 transition-opacity duration-300 reveal-up">
+        <!-- Cards rendered dynamically via JS so carousel prev/next cycles smoothly through 5 real client reviews -->
+      </div>
+
+      <!-- Pagination Dots -->
+      <div id="testimonial-dots" class="flex items-center justify-center gap-2 mt-8"></div>
+
+      <!-- Partner Trust Strip -->
+      <div class="mt-16 pt-10 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-8 reveal-up">
+        <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase text-warmgray shrink-0">
+          <span>TRUSTED BY</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-ember"></i>
+        </div>
+
+        <!-- Partner Brand Marks: zameen.com, Graana, Bahria Town, Emaar -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-12 items-center w-full md:w-auto">
+          <!-- zameen.com -->
+          <div class="flex items-center justify-center gap-2.5 text-white/80 hover:text-white transition-colors group">
+            <span class="w-7 h-7 rounded-lg bg-ember/20 border border-ember/40 flex items-center justify-center text-ember group-hover:bg-ember group-hover:text-white transition-colors">
+              <i data-lucide="home" class="w-4 h-4"></i>
+            </span>
+            <span class="font-bold text-base tracking-tight">zameen<span class="text-ember">.com</span></span>
+          </div>
+
+          <!-- Graana -->
+          <div class="flex items-center justify-center gap-2.5 text-white/80 hover:text-white transition-colors group">
+            <span class="w-7 h-7 rounded-full border border-white/30 group-hover:border-ember flex items-center justify-center text-xs font-extrabold text-ember">G</span>
+            <span class="font-bold text-base tracking-wide">Graana</span>
+          </div>
+
+          <!-- Bahria Town -->
+          <div class="flex items-center justify-center gap-2.5 text-white/80 hover:text-white transition-colors group">
+            <i data-lucide="globe" class="w-5 h-5 text-ember"></i>
+            <span class="font-bold text-base tracking-tight">Bahria Town</span>
+          </div>
+
+          <!-- Emaar -->
+          <div class="flex items-center justify-center gap-2.5 text-white/80 hover:text-white transition-colors group">
+            <i data-lucide="building-2" class="w-5 h-5 text-ember"></i>
+            <span class="font-extrabold text-base tracking-[0.14em] uppercase">EMAAR</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: CONTACT & CONSULTATION + 4-COLUMN PROCESS BAR              -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="relative py-20 lg:py-28 overflow-hidden ember-radial-right">
+    <!-- Dramatic Warm Ambient Glow Behind Right Contact Card -->
+    <div class="pointer-events-none absolute top-1/2 right-[-5%] -translate-y-1/2 w-[540px] h-[540px] rounded-full bg-ember/25 blur-[140px]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left Column: Heading + Description + 3 Vertical Contact Info Rows -->
+        <div class="lg:col-span-5 space-y-7 reveal-up">
+          <div class="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase text-ember">
+            <span>GET IN TOUCH</span>
+            <span class="inline-block w-6 h-[1.5px] bg-ember"></span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-tight leading-[1.14] text-white">
+            Let's Find Your Next <span class="text-ember-light">Property</span>
+          </h2>
+
+          <p class="text-warmgray text-base leading-relaxed">
+            Have a question or ready to start your real estate journey? Get in touch with our team for expert guidance, property recommendations, or a personalized consultation.
+          </p>
+
+          <!-- 3 Contact Info Rows -->
+          <div class="space-y-4 pt-2">
+            <!-- Call Us -->
+            <a href="tel:+923001234567" class="feature-row flex items-center gap-4 p-3 rounded-2xl glass-panel border border-white/10 hover:border-ember/45 transition-all">
+              <div class="feature-icon-box w-12 h-12 rounded-xl flex items-center justify-center text-ember-light shrink-0">
+                <i data-lucide="phone-call" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs text-warmgray font-medium">Call Us</div>
+                <div class="text-white font-semibold text-base mt-0.5">+92 300 123 4567</div>
+              </div>
+            </a>
+
+            <!-- Email Us -->
+            <a href="mailto:hello@aminarealestate.com" class="feature-row flex items-center gap-4 p-3 rounded-2xl glass-panel border border-white/10 hover:border-ember/45 transition-all">
+              <div class="feature-icon-box w-12 h-12 rounded-xl flex items-center justify-center text-ember-light shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs text-warmgray font-medium">Email Us</div>
+                <div class="text-white font-semibold text-base mt-0.5">hello@aminarealestate.com</div>
+              </div>
+            </a>
+
+            <!-- Visit Our Office -->
+            <div class="feature-row flex items-center gap-4 p-3 rounded-2xl glass-panel border border-white/10 hover:border-ember/45 transition-all">
+              <div class="feature-icon-box w-12 h-12 rounded-xl flex items-center justify-center text-ember-light shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs text-warmgray font-medium">Visit Our Office</div>
+                <div class="text-white font-semibold text-base mt-0.5">Gulberg III, Lahore, Pakistan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: HD Night-Red Modern Glass Villa Layered Behind Overlapping Frosted Contact Form Card -->
+        <div class="lg:col-span-7 relative reveal-scale">
+          <div class="relative flex flex-col md:flex-row items-center justify-end">
+
+            <!-- Background / Left-Peeking Architectural Villa Card with Night-Red Lighting -->
+            <div class="w-full md:w-[68%] md:mr-auto rounded-3xl overflow-hidden border border-ember/35 shadow-glass-card aspect-[4/3] md:aspect-[4/4.3] relative">
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=90"
+                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85';"
+                alt="Illuminated Modern Architectural Villa Exterior Under Night-Red Lighting"
+                class="night-red-building w-full h-full object-cover object-center"
+              />
+              <div class="night-red-tint absolute inset-0 pointer-events-none"></div>
+              <div class="night-red-glow-overlay absolute inset-0 pointer-events-none"></div>
+              <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#090304]/30 to-[#090304]/85 pointer-events-none"></div>
+            </div>
+
+            <!-- Overlapping Frosted-Glass Contact Form Card ("Send Us a Message") -->
+            <div class="w-full md:w-[64%] md:-ml-[32%] -mt-16 md:mt-0 relative z-20 glass-panel rounded-3xl p-6 sm:p-8 shadow-glass-card border border-ember/35">
+              <form id="consultation-form" class="space-y-4">
+                <!-- Name & Email Side-by-Side -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="client-name" class="sr-only">Your Name</label>
+                    <input
+                      type="text"
+                      id="client-name"
+                      name="name"
+                      required
+                      placeholder="Your Name"
+                      class="luxury-input w-full px-4 py-3 rounded-xl text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label for="client-email" class="sr-only">Your Email</label>
+                    <input
+                      type="email"
+                      id="client-email"
+                      name="email"
+                      required
+                      placeholder="Your Email"
+                      class="luxury-input w-full px-4 py-3 rounded-xl text-sm"
+                    />
+                  </div>
+                </div>
+
+                <!-- Dropdown Select -->
+                <div class="relative">
+                  <label for="interest-select" class="sr-only">I am interested in</label>
+                  <select
+                    id="interest-select"
+                    name="interest"
+                    class="luxury-input w-full px-4 py-3 rounded-xl text-sm appearance-none cursor-pointer pr-10 text-warmgray focus:text-white"
+                  >
+                    <option value="Buying a Property">I am interested in... Buying a Property</option>
+                    <option value="Selling a Property">I am interested in... Selling a Property</option>
+                    <option value="Real Estate Investment">I am interested in... Real Estate Investment</option>
+                    <option value="Property Consultation">I am interested in... Property Consultation</option>
+                  </select>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-warmgray absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
+
+                <!-- Message Textarea -->
+                <div>
+                  <label for="client-message" class="sr-only">Your Message</label>
+                  <textarea
+                    id="client-message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Your Message"
+                    class="luxury-input w-full px-4 py-3 rounded-xl text-sm resize-none"
+                  ></textarea>
+                </div>
+
+                <!-- Full-Width Glowing Orange Pill Submit Button -->
+                <button
+                  type="submit"
+                  class="w-full py-3.5 px-6 rounded-full font-semibold text-sm text-white bg-gradient-to-r from-ember to-ember-dark hover:from-ember-light hover:to-ember shadow-ember-glow transition-all duration-300 flex items-center justify-center gap-2 group cursor-pointer"
+                >
+                  <span>Send Message</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+              </form>
+
+              <!-- Interactive Submission Confirmation Toast Banner -->
+              <div id="form-feedback" class="hidden mt-4 p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs sm:text-sm flex items-center gap-3">
+                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <span>Thank you! Your inquiry has been received. Amina's advisory desk will reach out shortly.</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom 4-Column Quick Process Bar -->
+      <div class="mt-20 pt-10 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 reveal-up">
+        <!-- Step 1 -->
+        <div class="flex items-center gap-3.5 lg:pr-6 lg:border-r border-white/10">
+          <div class="w-11 h-11 rounded-xl bg-ember/15 border border-ember/30 flex items-center justify-center text-ember shrink-0">
+            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+          </div>
+          <span class="text-sm font-semibold text-white leading-snug">Book a<br />Consultation</span>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flex items-center gap-3.5 lg:px-6 lg:border-r border-white/10">
+          <div class="w-11 h-11 rounded-xl bg-ember/15 border border-ember/30 flex items-center justify-center text-ember shrink-0">
+            <i data-lucide="home" class="w-5 h-5"></i>
+          </div>
+          <span class="text-sm font-semibold text-white leading-snug">Get Property<br />Recommendations</span>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flex items-center gap-3.5 lg:px-6 lg:border-r border-white/10">
+          <div class="w-11 h-11 rounded-xl bg-ember/15 border border-ember/30 flex items-center justify-center text-ember shrink-0">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+          </div>
+          <span class="text-sm font-semibold text-white leading-snug">Receive Market<br />Insights</span>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="flex items-center gap-3.5 lg:pl-6">
+          <div class="w-11 h-11 rounded-xl bg-ember/15 border border-ember/30 flex items-center justify-center text-ember shrink-0">
+            <i data-lucide="headset" class="w-5 h-5"></i>
+          </div>
+          <span class="text-sm font-semibold text-white leading-snug">Dedicated<br />Support</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 5: FOOTER                                                     -->
+  <!-- ===================================================================== -->
+  <footer class="relative bg-[#070203] border-t border-white/10 pt-16 pb-10 overflow-hidden">
+    <!-- Subtle Bottom-Right Night-Red Glow -->
+    <div class="pointer-events-none absolute -bottom-24 right-0 w-[460px] h-[320px] rounded-full bg-ember-dark/35 blur-[120px]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+
+        <!-- Col 1: Brand + Tagline + 5 Circular Social Buttons -->
+        <div class="lg:col-span-4 space-y-5">
+          <a href="#home" class="inline-flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ember to-ember-dark flex items-center justify-center shadow-ember-glow">
+              <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 10.5L12 3l9 7.5" />
+                <path d="M5 9.5V20h14V9.5" />
+                <path d="M9.5 20v-6h5v6" />
+              </svg>
+            </div>
+            <div class="leading-tight">
+              <span class="block text-lg font-bold text-white">Amina</span>
+              <span class="block text-xs font-semibold tracking-wider uppercase text-ember">Real Estate</span>
+            </div>
+          </a>
+
+          <p class="text-warmgray text-sm leading-relaxed max-w-xs">
+            Your trusted real estate partner for buying, selling, renting, and investing in prime properties.
+          </p>
+
+          <!-- 5 Circular Social Icon Buttons -->
+          <div class="flex items-center gap-2.5 pt-1">
+            <!-- Facebook -->
+            <a href="#contact" aria-label="Facebook" class="w-9 h-9 rounded-full glass-panel border border-white/10 flex items-center justify-center text-warmgray hover:text-white hover:bg-ember hover:border-ember transition-all">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#contact" aria-label="Instagram" class="w-9 h-9 rounded-full glass-panel border border-white/10 flex items-center justify-center text-warmgray hover:text-white hover:bg-ember hover:border-ember transition-all">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#contact" aria-label="LinkedIn" class="w-9 h-9 rounded-full glass-panel border border-white/10 flex items-center justify-center text-warmgray hover:text-white hover:bg-ember hover:border-ember transition-all">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+            </a>
+            <!-- YouTube -->
+            <a href="#contact" aria-label="YouTube" class="w-9 h-9 rounded-full glass-panel border border-white/10 flex items-center justify-center text-warmgray hover:text-white hover:bg-ember hover:border-ember transition-all">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+            <!-- WhatsApp -->
+            <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-full glass-panel border border-white/10 flex items-center justify-center text-warmgray hover:text-white hover:bg-ember hover:border-ember transition-all">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div class="lg:col-span-2 space-y-4">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-warmgray">
+            <li><a href="#home" class="hover:text-ember transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-ember transition-colors">About Us</a></li>
+            <li><a href="#properties" class="hover:text-ember transition-colors">Properties</a></li>
+            <li><a href="#services" class="hover:text-ember transition-colors">Services</a></li>
+            <li><a href="#testimonials" class="hover:text-ember transition-colors">Testimonials</a></li>
+            <li><a href="#contact" class="hover:text-ember transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Our Services -->
+        <div class="lg:col-span-3 space-y-4">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white">Our Services</h4>
+          <ul class="space-y-2.5 text-sm text-warmgray">
+            <li><a href="#contact" class="hover:text-ember transition-colors">Buy Property</a></li>
+            <li><a href="#contact" class="hover:text-ember transition-colors">Sell Property</a></li>
+            <li><a href="#contact" class="hover:text-ember transition-colors">Rent Property</a></li>
+            <li><a href="#contact" class="hover:text-ember transition-colors">Invest in Real Estate</a></li>
+            <li><a href="#contact" class="hover:text-ember transition-colors">Property Consultation</a></li>
+            <li><a href="#contact" class="hover:text-ember transition-colors">Market Insights</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact Info -->
+        <div class="lg:col-span-3 space-y-4">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white">Contact Info</h4>
+          <ul class="space-y-3 text-sm text-warmgray">
+            <li class="flex items-start gap-3">
+              <i data-lucide="mail" class="w-4 h-4 text-ember-light shrink-0 mt-0.5"></i>
+              <a href="mailto:hello@aminarealestate.com" class="hover:text-white transition-colors">hello@aminarealestate.com</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="mail" class="w-4 h-4 text-ember shrink-0 mt-0.5"></i>
+              <a href="mailto:info@aminarealestate.com" class="hover:text-white transition-colors">info@aminarealestate.com</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-4 h-4 text-ember shrink-0 mt-0.5"></i>
+              <span>Gulberg III, Lahore, Pakistan</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <i data-lucide="clock" class="w-4 h-4 text-ember shrink-0 mt-0.5"></i>
+              <span>Mon - Sat, 10:00 AM - 7:00 PM</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-warmgray">
+        <p>&copy; <span id="current-year">2026</span> Amina Real Estate. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#contact" class="hover:text-ember transition-colors">Privacy Policy</a>
+          <a href="#contact" class="hover:text-ember transition-colors">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Smart Scroll-To-Top Button -->
+  <button
+    id="scroll-top-btn"
+    aria-label="Scroll to top"
+    class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-gradient-to-br from-ember to-ember-dark text-white shadow-ember-glow flex items-center justify-center opacity-0 translate-y-6 pointer-events-none transition-all duration-300 hover:scale-110 cursor-pointer"
+  >
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT: LENIS SMART SCROLL, CAROUSEL, COUNTERS & PARALLAX -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Initialize Lucide Icons
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      // Set current year in footer
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 2. Initialize Lenis Smooth Inertial Scrolling
+      let lenis = null;
+      if (window.Lenis) {
+        lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          direction: 'vertical',
+          gestureDirection: 'vertical',
+          smooth: true,
+          smoothTouch: false,
+          touchMultiplier: 2,
+        });
+
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+
+      // Smooth Anchor Link Scrolling via Lenis
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href');
+          if (!targetId || targetId === '#') return;
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+              mobileMenu.classList.add('hidden');
+            }
+
+            if (lenis) {
+              lenis.scrollTo(targetEl, { offset: -70 });
+            } else {
+              targetEl.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        });
+      });
+
+      // 3. Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      // 4. Smart Scroll Effects: Progress Bar, Smart Navbar Hide/Show, Parallax, Active Section
+      const navbar = document.getElementById('navbar');
+      const scrollProgress = document.getElementById('scroll-progress');
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+      const heroVillaImg = document.getElementById('hero-villa-img');
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      let lastScrollY = window.scrollY;
+
+      function handleScroll() {
+        const currentScrollY = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = docHeight > 0 ? (currentScrollY / docHeight) * 100 : 0;
+
+        // Update Top Scroll Progress Bar
+        if (scrollProgress) {
+          scrollProgress.style.width = `${Math.min(100, Math.max(0, scrollPercent))}%`;
+        }
+
+        // Smart Sticky Navbar Hide on Scroll Down, Show on Scroll Up
+        if (navbar) {
+          if (currentScrollY > 40) {
+            navbar.classList.add('nav-scrolled');
+          } else {
+            navbar.classList.remove('nav-scrolled');
+          }
+
+          if (currentScrollY > 380 && currentScrollY > lastScrollY) {
+            navbar.classList.add('nav-hidden');
+          } else {
+            navbar.classList.remove('nav-hidden');
+          }
+        }
+
+        // Floating Scroll-to-Top Button visibility
+        if (scrollTopBtn) {
+          if (currentScrollY > 500) {
+            scrollTopBtn.classList.remove('opacity-0', 'translate-y-6', 'pointer-events-none');
+          } else {
+            scrollTopBtn.classList.add('opacity-0', 'translate-y-6', 'pointer-events-none');
+          }
+        }
+
+        // Subtle Parallax on Hero HD Villa Image
+        if (heroVillaImg && currentScrollY < 950) {
+          const translateY = currentScrollY * 0.08;
+          heroVillaImg.style.transform = `scale(1.06) translateY(${translateY}px)`;
+        }
+
+        // Active Section Highlighting in Navbar
+        let currentSectionId = 'home';
+        sections.forEach((sec) => {
+          const top = sec.offsetTop - 160;
+          const height = sec.offsetHeight;
+          if (currentScrollY >= top && currentScrollY < top + height) {
+            currentSectionId = sec.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const indicator = link.querySelector('.nav-indicator');
+          if (link.getAttribute('data-nav') === currentSectionId) {
+            link.classList.add('text-white');
+            link.classList.remove('text-warmgray');
+            if (indicator) indicator.classList.remove('opacity-0');
+          } else {
+            link.classList.remove('text-white');
+            link.classList.add('text-warmgray');
+            if (indicator) indicator.classList.add('opacity-0');
+          }
+        });
+
+        lastScrollY = currentScrollY;
+      }
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // Scroll-to-Top Action
+      if (scrollTopBtn) {
+        scrollTopBtn.addEventListener('click', () => {
+          if (lenis) {
+            lenis.scrollTo(0);
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      }
+
+      // 5. IntersectionObserver Staggered Reveal Animations
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+
+      document.querySelectorAll('.reveal-up, .reveal-scale').forEach((el) => {
+        revealObserver.observe(el);
+      });
+
+      // 6. Animated Count-Up Metrics on Viewport Entry
+      let countersStarted = false;
+      const metricsBar = document.getElementById('metrics-bar');
+      const counterElements = document.querySelectorAll('.counter');
+
+      function animateCounters() {
+        if (countersStarted) return;
+        countersStarted = true;
+
+        counterElements.forEach((counter) => {
+          const target = parseInt(counter.getAttribute('data-target'), 10);
+          const duration = 1800; // ms
+          const startTime = performance.now();
+
+          function updateCounter(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease-out cubic
+            const eased = 1 - Math.pow(1 - progress, 3);
+            counter.textContent = Math.floor(eased * target);
+
+            if (progress < 1) {
+              requestAnimationFrame(updateCounter);
+            } else {
+              counter.textContent = target;
+            }
+          }
+          requestAnimationFrame(updateCounter);
+        });
+      }
+
+      if (metricsBar) {
+        const metricsObserver = new IntersectionObserver(
+          (entries) => {
+            if (entries[0].isIntersecting) {
+              animateCounters();
+              metricsObserver.disconnect();
+            }
+          },
+          { threshold: 0.3 }
+        );
+        metricsObserver.observe(metricsBar);
+      }
+
+      // 7. Interactive Testimonials Carousel (5 Items, 3 Visible on Desktop)
+      const testimonialsData = [
+        {
+          quote:
+            'Amina and her team made the entire buying process smooth and stress-free. Their market knowledge and guidance were exceptional.',
+          name: 'Sarah Khan',
+          role: 'Home Buyer',
+          avatar:
+            'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=200&q=80',
+        },
+        {
+          quote:
+            'Professional, transparent, and highly responsive. They helped me find the perfect investment property with great returns.',
+          name: 'Ali Raza',
+          role: 'Property Investor',
+          avatar:
+            'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=200&q=80',
+        },
+        {
+          quote:
+            'From property shortlisting to final paperwork, the support was outstanding. Highly recommend their services to anyone looking for a reliable real estate partner.',
+          name: 'Fatima Ahmed',
+          role: 'Property Seller',
+          avatar:
+            'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=200&q=80',
+        },
+        {
+          quote:
+            'Their valuation accuracy and negotiation skills secured us a prime corner villa in Gulberg well below our target budget.',
+          name: 'Usman Tariq',
+          role: 'Luxury Villa Owner',
+          avatar:
+            'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=200&q=80',
+        },
+        {
+          quote:
+            'As an overseas investor, transparency meant everything to me. Amina provided weekly video walkthroughs and seamless documentation.',
+          name: 'Zainab Malik',
+          role: 'Overseas Investor',
+          avatar:
+            'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=200&q=80',
+        },
+      ];
+
+      let currentSlideIndex = 0;
+      const testimonialGrid = document.getElementById('testimonial-grid');
+      const testimonialDots = document.getElementById('testimonial-dots');
+      const prevBtn = document.getElementById('prev-testimonial');
+      const nextBtn = document.getElementById('next-testimonial');
+
+      function renderTestimonials() {
+        if (!testimonialGrid) return;
+
+        testimonialGrid.style.opacity = '0.25';
+
+        setTimeout(() => {
+          const cardsHtml = [];
+          for (let i = 0; i < 3; i++) {
+            const item = testimonialsData[(currentSlideIndex + i) % testimonialsData.length];
+            cardsHtml.push(`
+              <article class="glass-panel glass-panel-hover rounded-2xl p-7 flex flex-col justify-between min-h-[270px]">
+                <div>
+                  <!-- Orange Quote Icon -->
+                  <div class="text-ember mb-3">
+                    <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+                      <path d="M9.983 3v7.391c0 5.704-3.731 9.57-8.983 10.609l-.995-2.151c2.432-.917 3.995-3.638 3.995-5.849h-4v-10h9.983zm14.017 0v7.391c0 5.704-3.748 9.571-9 10.609l-.996-2.151c2.433-.917 3.996-3.638 3.996-5.849h-3.983v-10h9.983z"/>
+                    </svg>
+                  </div>
+
+                  <!-- 5 Orange Stars -->
+                  <div class="flex items-center gap-1 text-ember mb-4" aria-label="5 out of 5 stars">
+                    ${Array(5)
+                      .fill(
+                        '<svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>'
+                      )
+                      .join('')}
+                  </div>
+
+                  <!-- Client Review Text -->
+                  <p class="text-white/90 text-sm sm:text-[15px] leading-relaxed">
+                    "${item.quote}"
+                  </p>
+                </div>
+
+                <!-- Author Row -->
+                <div class="flex items-center gap-3.5 pt-6 mt-6 border-t border-white/10">
+                  <img
+                    src="${item.avatar}"
+                    onerror="this.onerror=null;this.src='https://placehold.co/100x100/2f090c/ef4444?text=AR';"
+                    alt="${item.name}"
+                    class="w-11 h-11 rounded-full object-cover border border-ember/45 shrink-0"
+                  />
+                  <div>
+                    <div class="text-sm font-bold text-white">${item.name}</div>
+                    <div class="text-xs text-warmgray">${item.role}</div>
+                  </div>
+                </div>
+              </article>
+            `);
+          }
+
+          testimonialGrid.innerHTML = cardsHtml.join('');
+          testimonialGrid.style.opacity = '1';
+
+          // Update Pagination Dots
+          if (testimonialDots) {
+            testimonialDots.innerHTML = testimonialsData
+              .map(
+                (_, idx) => `
+                <button
+                  aria-label="Go to testimonial ${idx + 1}"
+                  data-slide="${idx}"
+                  class="h-2 rounded-full transition-all cursor-pointer ${
+                    idx === currentSlideIndex ? 'w-7 bg-ember' : 'w-2 bg-white/25 hover:bg-white/50'
+                  }"
+                ></button>
+              `
+              )
+              .join('');
+
+            testimonialDots.querySelectorAll('button').forEach((dot) => {
+              dot.addEventListener('click', () => {
+                currentSlideIndex = parseInt(dot.getAttribute('data-slide'), 10);
+                renderTestimonials();
+              });
+            });
+          }
+        }, 160);
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          currentSlideIndex =
+            (currentSlideIndex - 1 + testimonialsData.length) % testimonialsData.length;
+          renderTestimonials();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          currentSlideIndex = (currentSlideIndex + 1) % testimonialsData.length;
+          renderTestimonials();
+        });
+      }
+
+      renderTestimonials();
+
+      // 8. Consultation Form Interactive Submission Feedback
+      const consultationForm = document.getElementById('consultation-form');
+      const formFeedback = document.getElementById('form-feedback');
+
+      if (consultationForm && formFeedback) {
+        consultationForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          formFeedback.classList.remove('hidden');
+          consultationForm.reset();
+
+          setTimeout(() => {
+            formFeedback.classList.add('hidden');
+          }, 6000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
